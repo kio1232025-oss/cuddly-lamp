@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cuddly Lamp</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+        }
+        #lamp {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            transition: background-color 1s;
+        }
+    </style>
+</head>
+<body>
+    <div id="lamp"></div>
+    <script>
+        const lamp = document.getElementById('lamp');
+        const colors = ['#ffcc00', '#ff6699', '#66ccff', '#ccff66'];
+        let colorIndex = 0;
+
+        function changeColor() {
+            lamp.style.backgroundColor = colors[colorIndex];
+            colorIndex = (colorIndex + 1) % colors.length;
+        }
+
+        function playSound() {
+            const audio = new Audio('data:audio/wav;base64,U0xvBlyEIAAAAAAVFbiYhHAwAAABAAScgDnyLZAAAAAAAZAAAAAA...'); // Placeholder for hello sound.
+            audio.play();
+        }
+
+        lamp.addEventListener('click', playSound);
+        setInterval(changeColor, 3000);
+    </script>
+</body>
+</html>
